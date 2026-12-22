@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Level Test | A1–A2</title>
+
+<style>
+:root {
+  --primary: #263f50;
+  --accent: #b58b5b;
+  --bg: #f4f5f3;
+  --card: #ffffff;
+  --text: #25313a;
+  --muted: #78838a;
+  --border: #e1e6e7;
+  --correct: #dff2e5;
+  --wrong: #fbe5e3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 22px 14px;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin: 15px 0 25px;
+}
+
+.logo {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+header h1 {
+  font-size: 25px;
+  margin-bottom: 9px;
+  color: var(--primary);
+}
+
+header p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.035);
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.progress-bg {
+  height: 7px;
+  background: #e9edef;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width .3s ease;
+}
+
+.question-number {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.question {
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.instruction {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: var(--accent);
+  background: #faf9f6;
+}
+
+.option.selected {
+  border-color: var(--primary);
+  background: #edf2f4;
+}
+
+.option input {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  line-height: 1.6;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 19px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#nextBtn, #finishBtn {
+  background: var(--primary);
+  color: white;
+  flex: 1;
+}
+
+#backBtn {
+  background: #edf0f1;
+  color: var(--primary);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.welcome {
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.welcome h2 {
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.welcome ul {
+  padding-left: 20px;
+  margin: 13px 0;
+}
+
+.welcome li {
+  margin-bottom: 7px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 13px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.start-btn {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  margin-top: 12px;
+}
+
+.result {
+  text-align: center;
+}
+
+.result h2 {
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.score {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--accent);
+  margin: 15px 0;
+}
+
+.level {
+  display: inline-block;
+  padding: 9px 17px;
+  background: #edf2f4;
+  color: var(--primary);
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.result p {
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.review {
+  text-align: left;
+  margin-top: 25px;
+}
+
+.review h3 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.review-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.review-item strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.good { color: #277347; }
+.bad { color: #b4473e; }
+
+.writing-review {
+  background: #f5f6f4;
+  padding: 13px;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 22px 0;
+}
+
+@media(max-width: 420px) {
+  .card { padding: 18px; }
+  header h1 { font-size: 22px; }
+  .question { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">ENGLISH ASSESSMENT</div>
+  <h1>English Level Test</h1>
+  <p>A1 – A2 | Beginner to Elementary</p>
+</header>
+
+<!-- WELCOME -->
+<div class="card" id="welcome">
+  <div class="welcome">
+    <h2>Welcome!</h2>
+    <p>
+      Este teste foi preparado para avaliar os teus conhecimentos
+      básicos de inglês e identificar as áreas que precisas de
+      desenvolver.
+    </p>
+
+    <ul>
+      <li>25 questões no total.</li>
+      <li>20 perguntas de escolha múltipla.</li>
+      <li>5 perguntas de escrita.</li>
+      <li>Tempo recomendado: 30 a 40 minutos.</li>
+    </ul>
+
+    <p><strong>Instruções:</strong> Responde sem ajuda de tradutores,
+    dicionários ou outras pessoas. Não tenhas pressa. O objectivo
+    é descobrir o teu nível actual.</p>
+
+    <input class="name-input" id="studentName"
+      type="text" placeholder="O teu nome">
+
+    <button class="start-btn" onclick="startTest()">
+      Start Test →
+    </button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="card hidden" id="quiz">
+
+  <div class="info">
+    <span id="sectionLabel">PART 1 — GRAMMAR</span>
+    <span id="counter">Question 1 of 25</span>
+  </div>
+
+  <div class="progress-bg">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="question-number" id="qNumber"></div>
+  <div class="question" id="question"></div>
+  <div class="instruction" id="instruction"></div>
+
+  <div class="options" id="options"></div>
+
+  <textarea id="writtenAnswer"
+    class="hidden"
+    placeholder="Write your answer here..."></textarea>
+
+  <div class="buttons">
+    <button id="backBtn" onclick="previousQuestion()">
+      ← Back
+    </button>
+
+    <button id="nextBtn" onclick="nextQuestion()">
+      Next →
+    </button>
+
+    <button id="finishBtn" class="hidden"
+      onclick="finishTest()">
+      Finish Test
+    </button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="card hidden" id="results">
+  <div class="result">
+    <h2>Test Completed!</h2>
+    <p id="studentResult"></p>
+
+    <div class="score" id="score"></div>
+    <div class="level" id="level"></div>
+
+    <p id="feedback"></p>
+    <p id="writingInfo"></p>
+  </div>
+
+  <div class="review">
+    <h3>Multiple Choice Review</h3>
+    <div id="reviewList"></div>
+
+    <h3 style="margin-top:25px;">Written Answers</h3>
+    <div id="writingList"></div>
+  </div>
+
+  <button class="start-btn" onclick="window.print()">
+    Print / Save Results
+  </button>
+  <button class="start-btn" onclick="location.reload()"
+    style="background:#edf0f1;color:#263f50;">
+    Restart Test
+  </button>
+</div>
+
+<div class="footer">
+  English Assessment • A1–A2 • Learning begins with assessment.
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"1. Choose the correct sentence.",
+instruction:"Selecciona a frase gramaticalmente correcta.",
+options:["She are my sister.","She is my sister.","She am my sister."],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"2. Complete the sentence: My name ___ Anna.",
+instruction:"Escolhe a forma correcta do verbo To Be.",
+options:["are","am","is"],
+answer:2
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"3. Choose the correct pronoun: Peter is my friend. ___ is kind.",
+instruction:"Qual é o pronome correcto para Peter?",
+options:["He","She","It"],
+answer:0
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"4. Complete: I love my mother. I love ___.",
+instruction:"Escolhe o pronome objecto correcto.",
+options:["she","her","hers"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"5. Which sentence is correct?",
+instruction:"Identifica a frase correcta.",
+options:[
+"They is students.",
+"They are students.",
+"They am students."
+],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"6. What is the plural of 'child'?",
+instruction:"Selecciona o plural correcto.",
+options:["Childs","Childes","Children"],
+answer:2
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"7. Complete: She ___ English every day.",
+instruction:"Atenção à terceira pessoa do singular no Simple Present.",
+options:["study","studies","studying"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"8. Choose the correct question.",
+instruction:"Como perguntamos onde alguém vive?",
+options:[
+"Where you live?",
+"Where does you live?",
+"Where do you live?"
+],
+answer:2
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"9. Complete: He doesn't ___ coffee.",
+instruction:"Depois de doesn't, qual é a forma correcta?",
+options:["likes","like","liking"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 1 — BASIC ENGLISH",
+q:"10. Choose the correct article: I have ___ apple.",
+instruction:"Completa com o artigo correcto.",
+options:["a","an","the"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"11. What time is it? 7:30.",
+instruction:"Escolhe a expressão equivalente.",
+options:[
+"It's half past seven.",
+"It's quarter past seven.",
+"It's half past eight."
+],
+answer:0
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"12. Complete: The book is ___ the table.",
+instruction:"O livro está em cima da mesa.",
+options:["under","on","between"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"13. Choose the correct sentence.",
+instruction:"Selecciona a frase correcta no Present Continuous.",
+options:[
+"I am study now.",
+"I studying now.",
+"I am studying now."
+],
+answer:2
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"14. Complete: Yesterday, I ___ to school.",
+instruction:"Usa a forma correcta do passado do verbo 'go'.",
+options:["go","went","gone"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"15. What is the opposite of 'expensive'?",
+instruction:"Escolhe o antónimo de expensive.",
+options:["Cheap","Beautiful","Difficult"],
+answer:0
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"16. Choose the correct sentence.",
+instruction:"Selecciona a frase que expressa uma capacidade.",
+options:[
+"She can sings.",
+"She can sing.",
+"She cans sing."
+],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"17. Complete: There ___ two books on the desk.",
+instruction:"Escolhe a forma correcta de There is / There are.",
+options:["is","are","am"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"18. Choose the correct comparative.",
+instruction:"Compara duas pessoas: John is ___ than Mark.",
+options:["tall","taller","more tall"],
+answer:1
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"19. Read and answer: 'Mary usually wakes up at 6 a.m. She has breakfast and goes to work by bus.' How does Mary go to work?",
+instruction:"Lê o pequeno texto e responde.",
+options:["By car","On foot","By bus"],
+answer:2
+},
+
+{
+type:"mc",
+section:"PART 2 — EVERYDAY ENGLISH",
+q:"20. Complete: I have lived here ___ 2020.",
+instruction:"Escolhe a preposição correcta.",
+options:["for","since","during"],
+answer:1
+},
+
+{
+type:"write",
+section:"PART 3 — WRITING",
+q:"21. Introduce yourself.",
+instruction:"Escreve 4 a 5 frases em inglês. Inclui o teu nome, idade, nacionalidade e onde vives."
+},
+
+{
+type:"write",
+section:"PART 3 — WRITING",
+q:"22. Describe your daily routine.",
+instruction:"Escreve pelo menos 4 frases sobre o que fazes normalmente durante o dia. Usa o Simple Present."
+},
+
+{
+type:"write",
+section:"PART 3 — WRITING",
+q:"23. Answer this question: Why are you learning English?",
+instruction:"Explica em inglês por que razão queres aprender a língua. Escreve pelo menos 3 frases."
+},
+
+{
+type:"write",
+section:"PART 3 — WRITING",
+q:"24. Write about yesterday.",
+instruction:"Escreve 3 a 5 frases sobre o que fizeste ontem. Tenta usar verbos no passado."
+},
+
+{
+type:"write",
+section:"PART 3 — WRITING",
+q:"25. Describe your family or a person you admire.",
+instruction:"Escreve pelo menos 4 frases. Descreve essa pessoa, a sua personalidade e o que gostas nela."
+}
+
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let student = "";
+
+function startTest() {
+  student = document.getElementById("studentName").value.trim();
+
+  if (!student) {
+    alert("Please enter your name first.");
+    return;
+  }
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+
+  document.getElementById("sectionLabel").textContent = q.section;
+  document.getElementById("counter").textContent =
+    `Question ${current + 1} of ${questions.length}`;
+
+  document.getElementById("qNumber").textContent =
+    `QUESTION ${current + 1}`;
+
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("instruction").textContent = q.instruction;
+
+  document.getElementById("progress").style.width =
+    ((current + 1) / questions.length * 100) + "%";
+
+  const options = document.getElementById("options");
+  const writing = document.getElementById("writtenAnswer");
+
+  options.innerHTML = "";
+
+  if (q.type === "mc") {
+    options.classList.remove("hidden");
+    writing.classList.add("hidden");
+
+    q.options.forEach((option, index) => {
+      const label = document.createElement("label");
+      label.className = "option";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "answer";
+      radio.checked = answers[current] === index;
+
+      radio.addEventListener("change", () => {
+        answers[current] = index;
+        updateSelected();
+      });
+
+      const span = document.createElement("span");
+      span.textContent = option;
+
+      label.appendChild(radio);
+      label.appendChild(span);
+      options.appendChild(label);
+    });
+
+    updateSelected();
+
+  } else {
+    options.classList.add("hidden");
+    writing.classList.remove("hidden");
+    writing.value = answers[current] || "";
+    writing.oninput = () => {
+      answers[current] = writing.value;
+    };
+  }
+
+  document.getElementById("backBtn").disabled = current === 0;
+
+  const isLast = current === questions.length - 1;
+
+  document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+  document.getElementById("finishBtn").classList.toggle("hidden", !isLast);
+}
+
+function updateSelected() {
+  document.querySelectorAll(".option").forEach((el, index) => {
+    el.classList.toggle("selected", answers[current] === index);
+  });
+}
+
+function nextQuestion() {
+  if (answers[current] === null || answers[current] === "") {
+    alert("Please answer this question before continuing.");
+    return;
+  }
+
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  }
+}
+
+function previousQuestion() {
+  if (current > 0) {
+    current--;
+    showQuestion();
+  }
+}
+
+function finishTest() {
+  if (answers[current] === null || answers[current] === "") {
+    alert("Please answer this question before finishing.");
+    return;
+  }
+
+  const unanswered = answers.findIndex(a => a === null || a === "");
+
+  if (unanswered !== -1) {
+    alert("There are unanswered questions. Please complete the test.");
+    current = unanswered;
+    showQuestion();
+    return;
+  }
+
+  const objective = questions.filter(q => q.type === "mc");
+  let score = 0;
+
+  objective.forEach((q, index) => {
+    const originalIndex = questions.indexOf(q);
+    if (answers[originalIndex] === q.answer) score++;
+  });
+
+  showResults(score);
+}
+
+function showResults(score) {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+
+  document.getElementById("studentResult").textContent =
+    `Student: ${student}`;
+
+  document.getElementById("score").textContent =
+    `${score} / 20`;
+
+  let level, feedback;
+
+  if (score <= 7) {
+    level = "A1 — Beginner";
+    feedback = "Os resultados sugerem que precisas de consolidar as bases do inglês. Recomenda-se começar com estruturas simples, vocabulário essencial e construção de frases.";
+  } else if (score <= 13) {
+    level = "A1 — Developing";
+    feedback = "Já demonstras algum conhecimento das estruturas básicas, mas ainda existem aspectos importantes a consolidar antes de avançar.";
+  } else if (score <= 17) {
+    level = "A2 — Developing";
+    feedback = "Demonstras uma boa compreensão de várias estruturas elementares. O próximo passo é melhorar a construção de frases, o vocabulário e a comunicação.";
+  } else {
+    level = "A2 — Strong performance";
+    feedback = "Obtiveste um resultado forte neste teste. Vale a pena fazer uma avaliação complementar de escrita, compreensão oral e conversação para confirmar o teu nível.";
+  }
+
+  document.getElementById("level").textContent = level;
+  document.getElementById("feedback").textContent = feedback;
+
+  document.getElementById("writingInfo").textContent =
+    "As 5 respostas escritas não estão incluídas na pontuação automática. Devem ser avaliadas pelo professor quanto à gramática, vocabulário, organização e clareza.";
+
+  const review = document.getElementById("reviewList");
+  review.innerHTML = "";
+
+  let n = 0;
+
+  questions.forEach((q, index) => {
+    if (q.type !== "mc") return;
+
+    n++;
+    const correct = answers[index] === q.answer;
+
+    const div = document.createElement("div");
+    div.className = "review-item";
+
+    const title = document.createElement("strong");
+    title.textContent = q.q;
+
+    const result = document.createElement("span");
+    result.className = correct ? "good" : "bad";
+    result.textContent = correct ? "Correct" : "Incorrect";
+
+    const chosen = document.createElement("p");
+    chosen.textContent = "Your answer: " + q.options[answers[index]];
+
+    const right = document.createElement("p");
+    right.textContent = "Correct answer: " + q.options[q.answer];
+
+    div.appendChild(title);
+    div.appendChild(result);
+    div.appendChild(chosen);
+
+    if (!correct) div.appendChild(right);
+
+    review.appendChild(div);
+  });
+
+  const writingList = document.getElementById("writingList");
+  writingList.innerHTML = "";
+
+  questions.forEach((q, index) => {
+    if (q.type !== "write") return;
+
+    const div = document.createElement("div");
+    div.className = "review-item";
+
+    const title = document.createElement("strong");
+    title.textContent = q.q;
+
+    const answer = document.createElement("div");
+    answer.className = "writing-review";
+    answer.textContent = answers[index];
+
+    div.appendChild(title);
+    div.appendChild(answer);
+    writingList.appendChild(div);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+</script>
+</body>
+</html>
